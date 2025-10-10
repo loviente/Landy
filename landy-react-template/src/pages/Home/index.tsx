@@ -56,6 +56,7 @@ const Home = () => {
         direction="right"
         title={BlogContent.title}
         content={BlogContent.text}
+        button={BlogContent.button}
         icon="blog.svg"
         id="blog"
       /> 

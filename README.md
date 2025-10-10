@@ -16,7 +16,7 @@ Perfect for developers and startups who want a quick, professional landing page.
 
 ## Demo
 
-Check the live demo here 👉️ [Your Demo Link](https://landy-web.netlify.app/)
+Check the live demo here 👉️ [LANDYg](https://landy-web.netlify.app/)
 
 
 
