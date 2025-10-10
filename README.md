@@ -18,10 +18,5 @@ Perfect for developers and startups who want a quick, professional landing page.
 
 Check the live demo here 👉️ [Your Demo Link](https://landy-web.netlify.app/)
 
-## Installation
 
-1. Make sure you have **Node.js** installed (LTS recommended).  
-2. Download or clone this repository:
-   ```bash
-   git clone https://github.com/your-username/your-repo.git
 
