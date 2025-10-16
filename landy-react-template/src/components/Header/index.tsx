@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Row, Col, Drawer } from "antd";
 import { withTranslation, TFunction } from "react-i18next";
+import i18n from "i18next"; // import i18n to change language
 import Container from "../../common/Container";
 import { SvgIcon } from "../../common/SvgIcon";
 import { Button } from "../../common/Button";
@@ -21,6 +22,10 @@ const Header = ({ t }: { t: TFunction }) => {
 
   const toggleButton = () => {
     setVisibility(!visible);
+  };
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
   };
 
   const MenuItem = () => {
@@ -60,17 +65,41 @@ const Header = ({ t }: { t: TFunction }) => {
   return (
     <HeaderSection>
       <Container>
-        <Row justify="space-between">
+        <Row justify="space-between" align="middle">
           <LogoContainer to="/" aria-label="homepage">
             <SvgIcon src="logo.svg" width="101px" height="64px" />
           </LogoContainer>
+
           <NotHidden>
-            <MenuItem />
+            <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+              <MenuItem />
+              
+              <div style={{ display: "flex", gap: "10px" }}>
+                <img
+                  src="/img/svg/united-states.svg"
+                      alt="English"
+                      width="30"
+                      height="30"
+                      style={{ cursor: "pointer" }}
+                      onClick={() => changeLanguage("en")}
+                    />
+                    <img
+                      src="/img/svg/spain.svg"
+                      alt="Spanish"
+                      width="30"
+                      height="30"
+                      style={{ cursor: "pointer" }}
+                      onClick={() => changeLanguage("es")}
+                    />
+                  </div>
+            </div>
           </NotHidden>
+
           <Burger onClick={toggleButton}>
             <Outline />
           </Burger>
         </Row>
+
         <Drawer closable={false} open={visible} onClose={toggleButton}>
           <Col style={{ marginBottom: "2.5rem" }}>
             <Label onClick={toggleButton}>
@@ -90,3 +119,4 @@ const Header = ({ t }: { t: TFunction }) => {
 };
 
 export default withTranslation()(Header);
+
