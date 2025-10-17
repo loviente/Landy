@@ -2,7 +2,7 @@
 
 A **modern**, **responsive**, and **multi-language** landing page built with **React + TypeScript**.  
 Perfect for developers, startups, or small businesses looking to create a beautiful and professional web presence quickly.
-
+✨Magic ✨
 ---
 
 ## ✨ Features
