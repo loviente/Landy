@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Row, Col, Drawer } from "antd";
 import { withTranslation, TFunction } from "react-i18next";
-import i18n from "i18next"; // import i18n to change language
 import Container from "../../common/Container";
 import { SvgIcon } from "../../common/SvgIcon";
 import { Button } from "../../common/Button";
+import LanguageDropdown from "../LanguageDropdown/LanguageDropdown"; 
+
 import {
   HeaderSection,
   LogoContainer,
@@ -22,10 +23,6 @@ const Header = ({ t }: { t: TFunction }) => {
 
   const toggleButton = () => {
     setVisibility(!visible);
-  };
-
-  const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
   };
 
   const MenuItem = () => {
@@ -73,25 +70,8 @@ const Header = ({ t }: { t: TFunction }) => {
           <NotHidden>
             <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
               <MenuItem />
-              
-              <div style={{ display: "flex", gap: "10px" }}>
-                <img
-                  src="/img/svg/united-states.svg"
-                      alt="English"
-                      width="30"
-                      height="30"
-                      style={{ cursor: "pointer" }}
-                      onClick={() => changeLanguage("en")}
-                    />
-                    <img
-                      src="/img/svg/spain.svg"
-                      alt="Spanish"
-                      width="30"
-                      height="30"
-                      style={{ cursor: "pointer" }}
-                      onClick={() => changeLanguage("es")}
-                    />
-                  </div>
+              {/* 🌐 Language Dropdown menu */}
+              <LanguageDropdown />
             </div>
           </NotHidden>
 
